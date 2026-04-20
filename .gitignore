@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+graphify-out/
+.graphify_detect.json
+.graphify_ast.json
+.graphify_cached.json
+.graphify_semantic_new.json
+.graphify_uncached.txt

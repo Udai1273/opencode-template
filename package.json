@@ -1,0 +1,11 @@
+{
+  "name": "opencode-template",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test plugins/notify-on-idle.test.js"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": "1.4.6"
+  }
+}

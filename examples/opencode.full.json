@@ -1,0 +1,91 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "github-copilot/claude-sonnet-4.6",
+  "theme": "ayu-dark",
+  "autoupdate": true,
+  "provider": {
+    "custom-openai-compatible": {
+      "name": "Custom OpenAI-Compatible",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "https://your-provider.example.com",
+        "apiKey": "{env:CUSTOM_PROVIDER_API_KEY}",
+        "timeout": 600000
+      },
+      "models": {
+        "open-large": { "name": "open-large" },
+        "open-fast": { "name": "open-fast" },
+        "claude-sonnet-4-6": { "name": "claude-sonnet-4-6" },
+        "gemini-3-flash-preview": { "name": "gemini-3-flash-preview" }
+      }
+    }
+  },
+  "mcp": {
+    "deepwiki": {
+      "type": "remote",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "enabled": true
+    },
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true
+    },
+    "youtube": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@kimtaeyoon83/mcp-server-youtube-transcript"
+      ],
+      "enabled": true
+    },
+    "openai-websearch": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--python",
+        "3.12",
+        "--from",
+        "openai-websearch-mcp",
+        "openai-websearch-mcp"
+      ],
+      "environment": {
+        "OPENAI_API_KEY": "{env:OPENAI_API_KEY}",
+        "OPENAI_DEFAULT_MODEL": "gpt-5-mini"
+      },
+      "enabled": true
+    },
+    "bitbucket": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "mcp-bitbucket-server"
+      ],
+      "environment": {
+        "BITBUCKET_URL": "https://bitbucket.example.com",
+        "BITBUCKET_TOKEN": "{env:BITBUCKET_PAT}"
+      },
+      "enabled": false
+    },
+    "openobserve": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "openobserve-mcp",
+        "--config",
+        "./mcp/openobserve.config.json"
+      ],
+      "environment": {
+        "OPENOBSERVE_PRIMARY_TOKEN": "{env:OPENOBSERVE_PRIMARY_TOKEN}",
+        "OPENOBSERVE_SECONDARY_TOKEN": "{env:OPENOBSERVE_SECONDARY_TOKEN}"
+      },
+      "enabled": false
+    }
+  },
+  "plugin": [
+    "superpowers@git+https://github.com/obra/superpowers.git"
+  ]
+}

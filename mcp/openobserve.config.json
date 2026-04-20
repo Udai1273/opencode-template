@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "instances": [
+    {
+      "id": "production-primary",
+      "name": "Production Primary",
+      "url": "https://openobserve-primary.example.com",
+      "auth": {
+        "type": "env",
+        "envVar": "OPENOBSERVE_PRIMARY_TOKEN"
+      },
+      "defaults": {
+        "org": "default",
+        "streams": ["default"],
+        "timeout": 30000,
+        "maxResults": 1000
+      },
+      "capabilities": ["logs", "traces", "metrics"],
+      "tags": ["production", "primary"]
+    },
+    {
+      "id": "production-secondary",
+      "name": "Production Secondary",
+      "url": "https://openobserve-secondary.example.com",
+      "auth": {
+        "type": "env",
+        "envVar": "OPENOBSERVE_SECONDARY_TOKEN"
+      },
+      "defaults": {
+        "org": "default",
+        "streams": ["default"],
+        "timeout": 30000,
+        "maxResults": 1000
+      },
+      "capabilities": ["logs", "traces", "metrics"],
+      "tags": ["production", "secondary"]
+    }
+  ],
+  "batching": {
+    "maxConcurrent": 5,
+    "maxBatchSize": 100,
+    "timeout": 60000
+  },
+  "caching": {
+    "enabled": true,
+    "ttl": 300,
+    "maxSize": 1000
+  }
+}
